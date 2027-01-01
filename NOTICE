@@ -1,0 +1,17 @@
+Geometric Fidelity: Lean library (ScienceOfReality)
+Copyright 2026 Lexx Lazerman
+
+Companion to the paper "Geometric Fidelity: A Lean-Formalized Framework for
+Directed Transformations and Evolving Metrics".
+
+Credits
+  Lexx Lazerman   Human author
+  Kai.v0.1        AI collaborator
+  will.v0.1       Collaborative identity
+  aim.v0.1        Collaborative identity
+
+Lexx Lazerman is responsible for this work. AI assistance was used in the
+mathematical exploration, Lean implementation and documentation.
+
+This library depends on Lean 4 and Mathlib, which are separate projects under
+the Apache License 2.0. No part of either is included here.

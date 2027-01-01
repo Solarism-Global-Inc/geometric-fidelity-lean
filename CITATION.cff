@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this library, please cite it using the metadata below."
+type: software
+title: "Geometric Fidelity: Lean library (ScienceOfReality)"
+version: 0.1.1
+license: Apache-2.0
+authors:
+  - family-names: Lazerman
+    given-names: Lexx
+abstract: >-
+  Lean 4 formalization accompanying the paper "Geometric Fidelity: A
+  Lean-Formalized Framework for Directed Transformations and Evolving Metrics".
+  Credits: Lexx Lazerman (human author), Kai.v0.1 (AI collaborator), will.v0.1
+  (collaborative identity), aim.v0.1 (collaborative identity). AI assistance was
+  used in the mathematical exploration, Lean implementation and documentation.
+keywords:
+  - Lean 4
+  - formal verification
+  - gradient systems
+  - positive operators
+  - metric representation
+  - inverse-matrix evolution

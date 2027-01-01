@@ -1,0 +1,14 @@
+1. Convergence: 1000 random deflecting Fidelities absorbed into metrics; worst relative error 8.7e-15, all positive: True
+2. Price of absorption: alignment -> strength ratio M/m of `absorb`, least ratio allowed by the Fidelity bound, and 1/alignment^2
+   1.0000 ->         1.00         1.00         1.00
+   0.8660 ->         3.03         3.00         1.33
+   0.5000 ->        15.94        13.93         4.00
+   0.1736 ->       261.06       130.65        33.16
+   0.0175 ->    194741.18     13130.56      3283.14
+3. Fidelity bound: 3000 random cases, smallest margin 1.16e-03 (never below 0)
+4. Deflecting system, 1000 steps of 0.1: |z|^2 should stay 1. Euler 20959.2 (theorem: 20959.2), midpoint 1.000000000000
+5. Dynamic Fidelity eta=+0.5: k-eta*V drift 9.6e-11; k 1.0 -> 2.2500; Value gained 2.5000 (learning bound on k 2.25)
+5. Dynamic Fidelity eta=-0.5: k-eta*V drift 1.8e-10; k 1.0 -> 0.0000; Value gained 2.0000 (fatigue bound 2.0)
+6. Tensor learning, constant Will: predicted singularity at t=2.0; at t=1.980 power 100.5 (formula 100.5); direction turned by 6.7e-16 rad
+7. Varied Wills: worst-case alignment 0.426 before learning, mean 0.064 after (range 0.056..0.073); linear metric law predicts about 0.072
+8. Exchange: 1000 random groups of 5 Wills, net transfer at most 1.2e-14

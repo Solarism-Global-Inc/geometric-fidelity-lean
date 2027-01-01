@@ -1,0 +1,635 @@
+[written] (ScienceOfReality.EnvironmentCheck)
+ScienceOfReality.EnvironmentCheck.even_add_even (a b : ℤ) (ha : Even a) (hb : Even b) : Even (a + b)
+  axioms: [propext]
+
+[written] (ScienceOfReality.EnvironmentCheck)
+ScienceOfReality.EnvironmentCheck.two_mul_le_sq_add_sq (x y : ℝ) : 2 * x * y ≤ x ^ 2 + y ^ 2
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Core)
+ScienceOfReality.IsPos.isNonneg.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {K : ScienceOfReality.Fidelity E} (h : ScienceOfReality.IsPos K) : ScienceOfReality.IsNonneg K
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.power.eq_1  (ScienceOfReality.Core)
+[written] (ScienceOfReality.PathA)
+ScienceOfReality.isSkew_iff_power_eq_zero.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] (K : ScienceOfReality.Fidelity E) :
+  ScienceOfReality.IsSkew K ↔ ∀ (α : ScienceOfReality.Covector E), ScienceOfReality.power K α = 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathA)
+ScienceOfReality.no_value_of_cycle.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {K : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E} {x : ℝ → E}
+  (hK : ∀ (y : E), ScienceOfReality.IsPos (K y)) (hx : ScienceOfReality.FollowsLaw K ω x) {a b : ℝ}
+  (hret : x a = x b) (hmove : ∃ t ∈ Set.Icc a b, x t ≠ x a) : ¬∃ V, ScienceOfReality.HasValue ω V
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathA)
+ScienceOfReality.power_add_skew.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (S J : ScienceOfReality.Fidelity E) (hJ : ScienceOfReality.IsSkew J)
+  (α : ScienceOfReality.Covector E) : ScienceOfReality.power (S + J) α = ScienceOfReality.power S α
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathA)
+ScienceOfReality.power_eq_zero_of_return.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {K : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E}
+  {V : E → ℝ} {x : ℝ → E} (hV : ScienceOfReality.HasValue ω V)
+  (hK : ∀ (y : E), ScienceOfReality.IsNonneg (K y)) (hx : ScienceOfReality.FollowsLaw K ω x)
+  {a b : ℝ} (hret : x a = x b) (t : ℝ) :
+  t ∈ Set.Ico a b → ScienceOfReality.power (K (x t)) (ω (x t)) = 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathA)
+ScienceOfReality.stillness.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {K : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E} {V : E → ℝ}
+  {x : ℝ → E} (hV : ScienceOfReality.HasValue ω V) (hK : ∀ (y : E), ScienceOfReality.IsPos (K y))
+  (hx : ScienceOfReality.FollowsLaw K ω x) {a b : ℝ} (hret : x a = x b) (t : ℝ) :
+  t ∈ Set.Icc a b → x t = x a
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathA)
+ScienceOfReality.value_conserved.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {K : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E} {V : E → ℝ}
+  {x : ℝ → E} (hV : ScienceOfReality.HasValue ω V) (hK : ∀ (y : E), ScienceOfReality.IsSkew (K y))
+  (hx : ScienceOfReality.FollowsLaw K ω x) (s t : ℝ) : V (x s) = V (x t)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathA)
+ScienceOfReality.value_hasDerivAt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {K : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E} {V : E → ℝ}
+  {x : ℝ → E} (hV : ScienceOfReality.HasValue ω V) (hx : ScienceOfReality.FollowsLaw K ω x)
+  (t : ℝ) : HasDerivAt (fun s => V (x s)) (ScienceOfReality.power (K (x t)) (ω (x t))) t
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathA)
+ScienceOfReality.value_monotone.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {K : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E} {V : E → ℝ}
+  {x : ℝ → E} (hV : ScienceOfReality.HasValue ω V) (hK : ∀ (y : E), ScienceOfReality.IsNonneg (K y))
+  (hx : ScienceOfReality.FollowsLaw K ω x) : Monotone fun s => V (x s)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathA)
+ScienceOfReality.work_closed_eq_circulation.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {ω : E → ScienceOfReality.Covector E} {V : E → ℝ} {x : ℝ → E}
+  {ρ : E → ScienceOfReality.Covector E} (hV : ScienceOfReality.HasValue (fun y => ω y - ρ y) V)
+  {a b : ℝ} (hx : Differentiable ℝ x)
+  (hω : IntervalIntegrable (fun t => (ω (x t)) (deriv x t)) MeasureTheory.volume a b)
+  (hρ : IntervalIntegrable (fun t => (ρ (x t)) (deriv x t)) MeasureTheory.volume a b)
+  (hab : x a = x b) : ScienceOfReality.work ω x a b = ScienceOfReality.work ρ x a b
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathA)
+ScienceOfReality.work_eq_value_add_circulation.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {ω : E → ScienceOfReality.Covector E} {V : E → ℝ} {x : ℝ → E}
+  {ρ : E → ScienceOfReality.Covector E} (hV : ScienceOfReality.HasValue (fun y => ω y - ρ y) V)
+  {a b : ℝ} (hx : Differentiable ℝ x)
+  (hω : IntervalIntegrable (fun t => (ω (x t)) (deriv x t)) MeasureTheory.volume a b)
+  (hρ : IntervalIntegrable (fun t => (ρ (x t)) (deriv x t)) MeasureTheory.volume a b) :
+  ScienceOfReality.work ω x a b = V (x b) - V (x a) + ScienceOfReality.work ρ x a b
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathB)
+ScienceOfReality.Metric.lower_raise.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (g : ScienceOfReality.Metric E) (α : ScienceOfReality.Covector E) : g.lower (g.raise α) = α
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.Metric.mk.inj  (ScienceOfReality.PathB)
+[generated] ScienceOfReality.Metric.mk.injEq  (ScienceOfReality.PathB)
+[generated] ScienceOfReality.Metric.mk.sizeOf_spec  (ScienceOfReality.PathB)
+[generated] ScienceOfReality.Metric.pos'  (ScienceOfReality.PathB)
+[written] (ScienceOfReality.PathB)
+ScienceOfReality.Metric.raise_lower.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (g : ScienceOfReality.Metric E) (u : E) : g.raise (g.lower u) = u
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.Metric.symm'  (ScienceOfReality.PathB)
+[written] (ScienceOfReality.PathB)
+ScienceOfReality.absorption_price.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] {A : H →L[ℝ] H} {m M : ℝ}
+  (hsymm : ∀ (x y : H), inner ℝ (A x) y = inner ℝ x (A y)) (hm0 : 0 < m)
+  (hm : ∀ (x : H), m * ‖x‖ ^ 2 ≤ inner ℝ (A x) x) (hM : ∀ (x : H), inner ℝ (A x) x ≤ M * ‖x‖ ^ 2)
+  {w : H} (hw : w ≠ 0) : m ≤ ScienceOfReality.alignment w (A w) ^ 2 * M
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathB)
+ScienceOfReality.alignment_bound_sharp {m M : ℝ} (hm : 0 < m) (hmM : m ≤ M) :
+  ∃ A,
+    (∀ (x y : ℂ), inner ℝ (A x) y = inner ℝ x (A y)) ∧
+      (∀ (x : ℂ), m * ‖x‖ ^ 2 ≤ inner ℝ (A x) x) ∧
+        (∀ (x : ℂ), inner ℝ (A x) x ≤ M * ‖x‖ ^ 2) ∧
+          ∃ w, w ≠ 0 ∧ ScienceOfReality.alignment w (A w) = 2 * √(m * M) / (m + M)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathB)
+ScienceOfReality.alignment_ge.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  {A : H →L[ℝ] H} {m M : ℝ} (hsymm : ∀ (x y : H), inner ℝ (A x) y = inner ℝ x (A y)) (hm0 : 0 < m)
+  (hm : ∀ (x : H), m * ‖x‖ ^ 2 ≤ inner ℝ (A x) x) (hM : ∀ (x : H), inner ℝ (A x) x ≤ M * ‖x‖ ^ 2)
+  {w : H} (hw : w ≠ 0) : 2 * √(m * M) / (m + M) ≤ ScienceOfReality.alignment w (A w)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathB)
+ScienceOfReality.misalignment_budget.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] {A : H →L[ℝ] H} {m M : ℝ} {J : H →L[ℝ] H} {j : ℝ}
+  (hsymm : ∀ (x y : H), inner ℝ (A x) y = inner ℝ x (A y)) (hm0 : 0 < m)
+  (hm : ∀ (x : H), m * ‖x‖ ^ 2 ≤ inner ℝ (A x) x) (hM : ∀ (x : H), inner ℝ (A x) x ≤ M * ‖x‖ ^ 2)
+  (hJ : ∀ (x : H), inner ℝ (J x) x = 0) (hj : ∀ (x : H), ‖J x‖ ≤ j * ‖x‖) {w : H} (hw : w ≠ 0) :
+  (ScienceOfReality.alignment w ((A + J) w))⁻¹ ≤ (m + M) / (2 * √(m * M)) + j / m
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathB)
+ScienceOfReality.norm_sq_add_le.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  {A : H →L[ℝ] H} {m M : ℝ} (hsymm : ∀ (x y : H), inner ℝ (A x) y = inner ℝ x (A y))
+  (hm : ∀ (x : H), m * ‖x‖ ^ 2 ≤ inner ℝ (A x) x) (hM : ∀ (x : H), inner ℝ (A x) x ≤ M * ‖x‖ ^ 2)
+  (hmM : m ≤ M) (x : H) : ‖A x‖ ^ 2 + m * M * ‖x‖ ^ 2 ≤ (m + M) * inner ℝ (A x) x
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathB)
+ScienceOfReality.norm_sq_le_of_symm_pos.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] {B : H →L[ℝ] H} {c : ℝ} (hc : 0 ≤ c)
+  (hsymm : ∀ (x y : H), inner ℝ (B x) y = inner ℝ x (B y)) (hpos : ∀ (x : H), 0 ≤ inner ℝ (B x) x)
+  (hbd : ∀ (x : H), inner ℝ (B x) x ≤ c * ‖x‖ ^ 2) (x : H) : ‖B x‖ ^ 2 ≤ c * inner ℝ (B x) x
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathB)
+ScienceOfReality.perfect_alignment_iff.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [Nontrivial H] (A : H →L[ℝ] H) :
+  (∀ (w : H), w ≠ 0 → ScienceOfReality.alignment w (A w) = 1) ↔ ∃ c, 0 < c ∧ ∀ (w : H), A w = c • w
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.FollowsLaw.eq_1  (ScienceOfReality.PathC)
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.IsPos.exists_equiv.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {K : ScienceOfReality.Fidelity E} (hK : ScienceOfReality.IsPos K) :
+  ∃ e, ↑e = K
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.Metric.raise_isPos.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (g : ScienceOfReality.Metric E) : ScienceOfReality.IsPos g.raise
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.Metric.raise_isSymm.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (g : ScienceOfReality.Metric E) : ScienceOfReality.IsSymm g.raise
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.absorb.eq_1  (ScienceOfReality.PathC)
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.absorb_apply.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (G : ScienceOfReality.Fidelity E) {ω : ScienceOfReality.Covector E} {v : E} (h : ω v ≠ 0) :
+  (ScienceOfReality.absorb G ω v) ω = v
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.absorb_contDiffOn.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {n : WithTop ℕ∞} (G : ScienceOfReality.Fidelity E) {ω : E → ScienceOfReality.Covector E}
+  {v : E → E} (hω : ContDiff ℝ n ω) (hv : ContDiff ℝ n v) :
+  ContDiffOn ℝ n (fun x => ScienceOfReality.absorb G (ω x) (v x)) {x | 0 < (ω x) (v x)}
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.absorb_isPos.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {G : ScienceOfReality.Fidelity E} (hG : ScienceOfReality.IsPos G)
+  {ω : ScienceOfReality.Covector E} {v : E} (h : 0 < ω v) :
+  ScienceOfReality.IsPos (ScienceOfReality.absorb G ω v)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.absorb_isSymm.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {G : ScienceOfReality.Fidelity E} (hG : ScienceOfReality.IsSymm G)
+  (ω : ScienceOfReality.Covector E) (v : E) :
+  ScienceOfReality.IsSymm (ScienceOfReality.absorb G ω v)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.absorb_pairing.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (G : ScienceOfReality.Fidelity E) (ω : ScienceOfReality.Covector E) (v : E)
+  (α β : ScienceOfReality.Covector E) :
+  α ((ScienceOfReality.absorb G ω v) β) =
+    (α - (α v * (ω v)⁻¹) • ω) (G (β - (β v * (ω v)⁻¹) • ω)) + (ω v)⁻¹ * (α v * β v)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.ev_apply.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (v : E)
+  (α : ScienceOfReality.Covector E) : (ScienceOfReality.ev v) α = α v
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.ev_isBoundedLinearMap.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] : IsBoundedLinearMap ℝ fun v => ScienceOfReality.ev v
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.event_trichotomy.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {G : ScienceOfReality.Fidelity E} (hGs : ScienceOfReality.IsSymm G)
+  (hGp : ScienceOfReality.IsPos G) {ω : ScienceOfReality.Covector E} (hω : ω ≠ 0) (v : E) :
+  (0 < ω v ∧ ∃ K, ScienceOfReality.IsSymm K ∧ ScienceOfReality.IsPos K ∧ K ω = v) ∨
+    (ω v = 0 ∧ ∃ K, ScienceOfReality.IsSkew K ∧ K ω = v) ∨
+      ω v < 0 ∧ ∃ K, ScienceOfReality.IsSymm K ∧ ScienceOfReality.IsPos K ∧ K ω = -v
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.metric_event_iff.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {G : ScienceOfReality.Fidelity E} (hGs : ScienceOfReality.IsSymm G)
+  (hGp : ScienceOfReality.IsPos G) {ω : ScienceOfReality.Covector E} (hω : ω ≠ 0) (v : E) :
+  (∃ K, ScienceOfReality.IsSymm K ∧ ScienceOfReality.IsPos K ∧ K ω = v) ↔ 0 < ω v
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.metric_representable_iff.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] (g₀ : ScienceOfReality.Metric E)
+  (ω : E → ScienceOfReality.Covector E) (v : E → E) :
+  (∃ g, ∀ (x : E), (g x).raise (ω x) = v x) ↔ ∀ (x : E), 0 < (ω x) (v x) ∨ ω x = 0 ∧ v x = 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.not_metric_of_zero_power.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] (K : E → ScienceOfReality.Fidelity E) (ω : E → ScienceOfReality.Covector E)
+  {x : E} (hω : ω x ≠ 0) (h0 : ScienceOfReality.power (K x) (ω x) = 0) :
+  ¬∃ g, ∀ (y : E), (g y).raise (ω y) = (K y) (ω y)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.pathA_is_pathB.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] (g₀ : ScienceOfReality.Metric E) (K : E → ScienceOfReality.Fidelity E)
+  (ω : E → ScienceOfReality.Covector E) (hK : ∀ (x : E), ScienceOfReality.IsPos (K x)) :
+  ∃ g,
+    (∀ (x : E), (g x).raise (ω x) = (K x) (ω x)) ∧
+      ∀ (x : ℝ → E),
+        ScienceOfReality.FollowsLaw K ω x ↔ ScienceOfReality.FollowsLaw (fun y => (g y).raise) ω x
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.skew_event_iff.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {ω : ScienceOfReality.Covector E} (hω : ω ≠ 0) (v : E) :
+  (∃ K, ScienceOfReality.IsSkew K ∧ K ω = v) ↔ ω v = 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.universal_metric_iff.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] (K : ScienceOfReality.Fidelity E) :
+  (∃ g, ∀ (α : ScienceOfReality.Covector E), g.raise α = K α) ↔
+    ScienceOfReality.IsSymm K ∧ ScienceOfReality.IsPos K
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.PathC)
+ScienceOfReality.work_dictionary.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (g : ScienceOfReality.Metric E) (α : ScienceOfReality.Covector E) (v : E) :
+  (g.lower (g.raise α)) v = α v
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Decomposition)
+ScienceOfReality.existsUnique_symm_add_skew.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (K : ScienceOfReality.Fidelity H) :
+  ∃! p, ScienceOfReality.IsSymm p.1 ∧ ScienceOfReality.IsSkew p.2 ∧ K = p.1 + p.2
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Decomposition)
+ScienceOfReality.exists_transpose.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (K : ScienceOfReality.Fidelity H) :
+  ∃ T, ∀ (α β : ScienceOfReality.Covector H), α (T β) = β (K α)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.DynamicLaw.adapt  (ScienceOfReality.Dynamic)
+[generated] ScienceOfReality.DynamicLaw.motion  (ScienceOfReality.Dynamic)
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.fatigue_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {G : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E} {V : E → ℝ} {η : ℝ}
+  {x : ℝ → E} {k : ℝ → ℝ} (hV : ScienceOfReality.HasValue ω V)
+  (h : ScienceOfReality.DynamicLaw G ω η x k) (hη : η < 0) {a b : ℝ} (hk : 0 ≤ k b) :
+  V (x b) - V (x a) ≤ k a / -η
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.fidelity_arrow.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {G : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E} {η : ℝ} {x : ℝ → E}
+  {k : ℝ → ℝ} (h : ScienceOfReality.DynamicLaw G ω η x k) (hω : Continuous ω) (hG : Continuous G)
+  (hη : 0 < η) {a b : ℝ} (hW : 0 < ScienceOfReality.work ω x a b) : k a < k b
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.fidelity_change_eq_work.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {G : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E}
+  {η : ℝ} {x : ℝ → E} {k : ℝ → ℝ} (h : ScienceOfReality.DynamicLaw G ω η x k) (hω : Continuous ω)
+  (hG : Continuous G) (a b : ℝ) : k b - k a = η * ScienceOfReality.work ω x a b
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.fidelity_value_conserved.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {G : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E}
+  {V : E → ℝ} {η : ℝ} {x : ℝ → E} {k : ℝ → ℝ} (hV : ScienceOfReality.HasValue ω V)
+  (h : ScienceOfReality.DynamicLaw G ω η x k) (s t : ℝ) : k s - η * V (x s) = k t - η * V (x t)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.learning_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {G : E → ScienceOfReality.Fidelity E} {ω : E → ScienceOfReality.Covector E} {V : E → ℝ} {η : ℝ}
+  {x : ℝ → E} {k : ℝ → ℝ} (hV : ScienceOfReality.HasValue ω V)
+  (h : ScienceOfReality.DynamicLaw G ω η x k) (hη : 0 ≤ η) {Vmax : ℝ} (hmax : ∀ (y : E), V y ≤ Vmax)
+  (a b : ℝ) : k b ≤ k a + η * (Vmax - V (x a))
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.learning_locks_direction.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {η : ℝ} {K : ℝ → ScienceOfReality.Fidelity E} {v : ℝ → E}
+  (h : ScienceOfReality.TensorLearning η K v) {α : ScienceOfReality.Covector E}
+  (hv : ∀ (t : ℝ), v t = (K t) α) (t : ℝ) : ∃ c, 0 < c ∧ v t = c • v 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.learning_singularity.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {η : ℝ} (hη : 0 < η) {α : ScienceOfReality.Covector E} :
+  ¬∃ K v, ScienceOfReality.TensorLearning η K v ∧ (∀ (t : ℝ), v t = (K t) α) ∧ 0 < α (v 0)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.learning_velocity_hasDerivAt.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {η : ℝ} {K : ℝ → ScienceOfReality.Fidelity E} {v : ℝ → E}
+  (h : ScienceOfReality.TensorLearning η K v) {α : ScienceOfReality.Covector E}
+  (hv : ∀ (t : ℝ), v t = (K t) α) (t : ℝ) : HasDerivAt v ((η * α (v t)) • v t) t
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.tensor_isPos.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {η : ℝ}
+  {K : ℝ → ScienceOfReality.Fidelity E} {v : ℝ → E} (h : ScienceOfReality.TensorLearning η K v)
+  (hη : 0 ≤ η) {a b : ℝ} (hab : a ≤ b) (hK : ScienceOfReality.IsPos (K a)) :
+  ScienceOfReality.IsPos (K b)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.tensor_isSymm.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {η : ℝ}
+  {K : ℝ → ScienceOfReality.Fidelity E} {v : ℝ → E} (h : ScienceOfReality.TensorLearning η K v)
+  {a : ℝ} (hK : ScienceOfReality.IsSymm (K a)) (b : ℝ) : ScienceOfReality.IsSymm (K b)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.tensor_pairing_hasDerivAt.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {η : ℝ} {K : ℝ → ScienceOfReality.Fidelity E} {v : ℝ → E}
+  (h : ScienceOfReality.TensorLearning η K v) (α β : ScienceOfReality.Covector E) (t : ℝ) :
+  HasDerivAt (fun s => α ((K s) β)) (η * (β (v t) * α (v t))) t
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Dynamic)
+ScienceOfReality.tensor_power_monotone.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {η : ℝ} {K : ℝ → ScienceOfReality.Fidelity E} {v : ℝ → E}
+  (h : ScienceOfReality.TensorLearning η K v) (hη : 0 ≤ η) (α : ScienceOfReality.Covector E) :
+  Monotone fun t => ScienceOfReality.power (K t) α
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Agents)
+ScienceOfReality.interference_sq_le.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {S : ScienceOfReality.Fidelity E} (hS : ScienceOfReality.IsSymm S)
+  (hp : ScienceOfReality.IsNonneg S) (α β : ScienceOfReality.Covector E) :
+  α (S β) ^ 2 ≤ ScienceOfReality.power S α * ScienceOfReality.power S β
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Agents)
+ScienceOfReality.power_interference.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {S : ScienceOfReality.Fidelity E} (hS : ScienceOfReality.IsSymm S)
+  (α β : ScienceOfReality.Covector E) :
+  ScienceOfReality.power S (α + β) =
+    ScienceOfReality.power S α + ScienceOfReality.power S β + 2 * α (S β)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.share.eq_1  (ScienceOfReality.Agents)
+[written] (ScienceOfReality.Agents)
+ScienceOfReality.share_add.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {ι : Type u_2} [Fintype ι] (S J : ScienceOfReality.Fidelity E)
+  (ω : ι → ScienceOfReality.Covector E) (i : ι) :
+  ScienceOfReality.share (S + J) ω i =
+    ScienceOfReality.share S ω i + ∑ j, ScienceOfReality.transfer J ω i j
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Agents)
+ScienceOfReality.sum_share.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {ι : Type u_2} [Fintype ι] (K : ScienceOfReality.Fidelity E)
+  (ω : ι → ScienceOfReality.Covector E) :
+  ∑ i, ScienceOfReality.share K ω i = ScienceOfReality.power K (∑ i, ω i)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Agents)
+ScienceOfReality.sum_transfer_eq_zero.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {ι : Type u_2} [Fintype ι] {J : ScienceOfReality.Fidelity E}
+  (hJ : ScienceOfReality.IsSkew J) (ω : ι → ScienceOfReality.Covector E) :
+  ∑ i, ∑ j, ScienceOfReality.transfer J ω i j = 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.transfer.eq_1  (ScienceOfReality.Agents)
+[written] (ScienceOfReality.Agents)
+ScienceOfReality.transfer_antisymm.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {ι : Type u_2} {J : ScienceOfReality.Fidelity E}
+  (hJ : ScienceOfReality.IsSkew J) (ω : ι → ScienceOfReality.Covector E) (i j : ι) :
+  ScienceOfReality.transfer J ω i j = -ScienceOfReality.transfer J ω j i
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.IsDiscreteWill.eq_1  (ScienceOfReality.Simulation)
+[written] (ScienceOfReality.Simulation)
+ScienceOfReality.discrete_conservation.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {V : E → ℝ} {x y : E} {α : ScienceOfReality.Covector E}
+  (hα : ScienceOfReality.IsDiscreteWill V x y α) {K : ScienceOfReality.Fidelity E}
+  (hK : ScienceOfReality.IsSkew K) {h : ℝ} (hstep : y = x + h • K α) : V y = V x
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Simulation)
+ScienceOfReality.discrete_stillness.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {V : E → ℝ} {x : ℕ → E} {α : ℕ → ScienceOfReality.Covector E}
+  {K : ℕ → ScienceOfReality.Fidelity E} {h : ℝ} (hh : 0 < h)
+  (hα : ∀ (n : ℕ), ScienceOfReality.IsDiscreteWill V (x n) (x (n + 1)) (α n))
+  (hK : ∀ (n : ℕ), ScienceOfReality.IsPos (K n))
+  (hstep : ∀ (n : ℕ), x (n + 1) = x n + h • (K n) (α n)) {n : ℕ} (hret : x n = x 0) (m : ℕ) :
+  m ≤ n → x m = x 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Simulation)
+ScienceOfReality.discrete_value_change.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {V : E → ℝ} {x y : E} {α : ScienceOfReality.Covector E}
+  (hα : ScienceOfReality.IsDiscreteWill V x y α) {K : ScienceOfReality.Fidelity E} {h : ℝ}
+  (hstep : y = x + h • K α) : V y - V x = h * ScienceOfReality.power K α
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Simulation)
+ScienceOfReality.euler_drift (h : ℝ) (z : ℕ → ℂ)
+  (hz : ∀ (n : ℕ), z (n + 1) = z n + ↑h * (Complex.I * z n)) (n : ℕ) :
+  Complex.normSq (z n) = (1 + h ^ 2) ^ n * Complex.normSq (z 0)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Simulation)
+ScienceOfReality.midpoint_isDiscreteWill.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] (B : E →L[ℝ] ScienceOfReality.Covector E) (hB : ∀ (u v : E), (B u) v = (B v) u)
+  (x y : E) : ScienceOfReality.IsDiscreteWill (fun z => (B z) z / 2) x y (B ((1 / 2) • (x + y)))
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.circulating.eq_1  (ScienceOfReality.TwoRotations)
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.circulating_has_no_value :
+  ¬∃ V, ScienceOfReality.HasValue ScienceOfReality.circulating V
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.covector_apply (α : ScienceOfReality.Covector ℂ) (z : ℂ) :
+  α z = z.re * α 1 + z.im * α Complex.I
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.direct.eq_1  (ScienceOfReality.TwoRotations)
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.direct_apply (α : ScienceOfReality.Covector ℂ) :
+  ScienceOfReality.direct α = α 1 • 1 + α Complex.I • Complex.I
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.direct_isPos : ScienceOfReality.IsPos ScienceOfReality.direct
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.direct_isSymm : ScienceOfReality.IsSymm ScienceOfReality.direct
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.orbit.eq_1  (ScienceOfReality.TwoRotations)
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.orbit_closed : ScienceOfReality.orbit 0 = ScienceOfReality.orbit (2 * Real.pi)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.orbit_follows_both :
+  ScienceOfReality.FollowsLaw (fun x => ScienceOfReality.turning) ScienceOfReality.outward
+      ScienceOfReality.orbit ∧
+    ScienceOfReality.FollowsLaw (fun x => ScienceOfReality.direct) ScienceOfReality.circulating
+      ScienceOfReality.orbit
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.orbit_hasDerivAt (t : ℝ) :
+  HasDerivAt ScienceOfReality.orbit (Complex.I * ScienceOfReality.orbit t) t
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.outward.eq_1  (ScienceOfReality.TwoRotations)
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.outward_hasValue :
+  ScienceOfReality.HasValue ScienceOfReality.outward fun z => (z.re ^ 2 + z.im ^ 2) / 2
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.same_history_different_work :
+  ∃ K₁ K₂ ω₁ ω₂ x,
+    (∀ (z : ℂ), K₁ (ω₁ z) = K₂ (ω₂ z)) ∧
+      ScienceOfReality.FollowsLaw (fun x => K₁) ω₁ x ∧
+        ScienceOfReality.FollowsLaw (fun x => K₂) ω₂ x ∧
+          ScienceOfReality.work ω₁ x 0 (2 * Real.pi) = 0 ∧
+            ScienceOfReality.work ω₂ x 0 (2 * Real.pi) = 2 * Real.pi
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.same_motion (z : ℂ) :
+  ScienceOfReality.turning (ScienceOfReality.outward z) = Complex.I * z ∧
+    ScienceOfReality.direct (ScienceOfReality.circulating z) = Complex.I * z
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.turning.eq_1  (ScienceOfReality.TwoRotations)
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.turning_apply (α : ScienceOfReality.Covector ℂ) :
+  ScienceOfReality.turning α = α 1 • Complex.I - α Complex.I • 1
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.turning_isSkew : ScienceOfReality.IsSkew ScienceOfReality.turning
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.work.eq_1  (ScienceOfReality.TwoRotations)
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.work_circulating :
+  ScienceOfReality.work ScienceOfReality.circulating ScienceOfReality.orbit 0 (2 * Real.pi) =
+    2 * Real.pi
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.TwoRotations)
+ScienceOfReality.work_outward :
+  ScienceOfReality.work ScienceOfReality.outward ScienceOfReality.orbit 0 (2 * Real.pi) = 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Duality)
+ScienceOfReality.even_learning_amplifies {a b c : ℝ} (hab : a < b) (hc : 0 < c) (hca : c < a) :
+  b / a < (b - c) / (a - c)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Duality)
+ScienceOfReality.hasDerivAt_clm_inverse.{u_1, u_2} {F : Type u_1} {G : Type u_2}
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
+  [CompleteSpace F] {A : ℝ → F →L[ℝ] G} {A' : F →L[ℝ] G} {t : ℝ} (hA : HasDerivAt A A' t)
+  (e : F ≃L[ℝ] G) (he : ↑e = A t) :
+  HasDerivAt (fun s => (A s).inverse) (-(A t).inverse ∘SL A' ∘SL (A t).inverse) t
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Duality)
+ScienceOfReality.learning_budget.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {η : ℝ} {K : ℝ → ScienceOfReality.Fidelity E}
+  {ω : ℝ → ScienceOfReality.Covector E} {T : ℝ} (hT : 0 ≤ T) (hη : 0 < η)
+  (hω : ContinuousOn ω (Set.Icc 0 T)) (h : ∀ t ∈ Set.Icc 0 T, ScienceOfReality.LearnsAt η K ω t)
+  (hs : ∀ t ∈ Set.Icc 0 T, ScienceOfReality.IsSymm (K t))
+  (hp : ∀ t ∈ Set.Icc 0 T, ScienceOfReality.IsPos (K t)) {u : E} (hu : u ≠ 0) :
+  ∫ (t : ℝ) in 0..T, (ω t) u ^ 2 < ((ContinuousLinearMap.inverse (K 0)) u) u / η
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Duality)
+ScienceOfReality.learnsAt_of_metric.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {η : ℝ} {ω : ℝ → ScienceOfReality.Covector E} {t : ℝ}
+  {g : ℝ → E →L[ℝ] ScienceOfReality.Covector E}
+  (hg : HasDerivAt g (-(η • ContinuousLinearMap.smulRight (ω t) (ω t))) t)
+  (hsymm : ∀ (u v : E), ((g t) u) v = ((g t) v) u) (e : E ≃L[ℝ] ScienceOfReality.Covector E)
+  (he : ↑e = g t) : ScienceOfReality.LearnsAt η (fun s => (g s).inverse) ω t
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Duality)
+ScienceOfReality.metric_learning_integral.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {η : ℝ} {K : ℝ → ScienceOfReality.Fidelity E}
+  {ω : ℝ → ScienceOfReality.Covector E} {T : ℝ} (hT : 0 ≤ T) (hω : ContinuousOn ω (Set.Icc 0 T))
+  (h : ∀ t ∈ Set.Icc 0 T, ScienceOfReality.LearnsAt η K ω t)
+  (hs : ∀ t ∈ Set.Icc 0 T, ScienceOfReality.IsSymm (K t))
+  (hp : ∀ t ∈ Set.Icc 0 T, ScienceOfReality.IsPos (K t)) (u : E) :
+  ((ContinuousLinearMap.inverse (K T)) u) u =
+    ((ContinuousLinearMap.inverse (K 0)) u) u - η * ∫ (t : ℝ) in 0..T, (ω t) u ^ 2
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Duality)
+ScienceOfReality.metric_learning_linear.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {η : ℝ} {K : ℝ → ScienceOfReality.Fidelity E}
+  {ω : ℝ → ScienceOfReality.Covector E} {t : ℝ} (h : ScienceOfReality.LearnsAt η K ω t)
+  (hs : ScienceOfReality.IsSymm (K t)) (hp : ScienceOfReality.IsPos (K t)) :
+  HasDerivAt (fun s => ContinuousLinearMap.inverse (K s))
+    (-(η • ContinuousLinearMap.smulRight (ω t) (ω t))) t
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Witnesses)
+ScienceOfReality.exists_dynamicLaw :
+  ∃ x k,
+    ScienceOfReality.DynamicLaw (fun x => ScienceOfReality.unitLine)
+        (fun x => ContinuousLinearMap.id ℝ ℝ) 1 x k ∧
+      (ScienceOfReality.HasValue (fun x => ContinuousLinearMap.id ℝ ℝ) fun y => y) ∧ k 0 < k 1
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Witnesses)
+ScienceOfReality.exists_learning_history :
+  ∃ K,
+    ∀ t < 1,
+      ScienceOfReality.LearnsAt 1 K (fun x => ContinuousLinearMap.id ℝ ℝ) t ∧
+        ScienceOfReality.IsSymm (K t) ∧
+          ScienceOfReality.IsPos (K t) ∧
+            ScienceOfReality.power (K t) (ContinuousLinearMap.id ℝ ℝ) = (1 - t)⁻¹
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Witnesses)
+ScienceOfReality.exists_pos_not_symm : ∃ K, ScienceOfReality.IsPos K ∧ ¬ScienceOfReality.IsSymm K
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Witnesses)
+ScienceOfReality.hasDerivAt_strength_smul.{u_1} {F : Type u_1} [NormedAddCommGroup F]
+  [NormedSpace ℝ F] (y : F) {c : ℝ → ℝ} {c' t : ℝ} (h : HasDerivAt c c' t) :
+  HasDerivAt (fun s => c s • y) (c' • y) t
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[written] (ScienceOfReality.Witnesses)
+ScienceOfReality.nonempty_metric_plane : Nonempty (ScienceOfReality.Metric ℂ)
+  axioms: [Classical.choice, Quot.sound, propext]
+
+[generated] ScienceOfReality.unitLine.eq_1  (ScienceOfReality.Witnesses)
+written: 91, generated: 20, total: 111

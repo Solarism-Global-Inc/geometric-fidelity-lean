@@ -1,0 +1,16 @@
+name = "science_of_reality"
+version = "0.1.1"
+defaultTargets = ["ScienceOfReality"]
+
+# Pinned to the Mathlib release that matches lean-toolchain.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "ScienceOfReality"
+srcDir = "lean"
+globs = ["ScienceOfReality.*"]
+# Ordinary (non-`module`) files import Mathlib here; silences only that notice.
+allowNonModules = true

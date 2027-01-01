@@ -1,0 +1,26 @@
+Verification log, Geometric Fidelity Lean library v0.1.1
+Date: 2026-12-31. Built from the package folder with its own copy of the pinned dependencies.
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Mathlib v4.37.1, commit 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+
+$ lake build --wfail
+✔ [18447/18475] Built ScienceOfReality.EnvironmentCheck (181s)
+✔ [18449/18475] Built ScienceOfReality.Core (182s)
+✔ [18451/18475] Built ScienceOfReality.PathA (6.8s)
+✔ [18453/18475] Built ScienceOfReality.PathB (8.0s)
+✔ [18455/18475] Built ScienceOfReality.Simulation (7.0s)
+✔ [18457/18475] Built ScienceOfReality.Agents (7.2s)
+✔ [18459/18475] Built ScienceOfReality.Dynamic (7.6s)
+✔ [18461/18475] Built ScienceOfReality.TwoRotations (7.5s)
+✔ [18463/18475] Built ScienceOfReality.Decomposition (7.8s)
+✔ [18465/18475] Built ScienceOfReality.PathC (7.1s)
+✔ [18467/18475] Built ScienceOfReality.Duality (5.4s)
+✔ [18469/18475] Built ScienceOfReality.Witnesses (5.4s)
+ℹ [18471/18475] Built ScienceOfReality.AxiomAudit (4.6s)
+info: lean/ScienceOfReality/AxiomAudit.lean:19:0: axiom audit passed: 111 theorems
+✔ [18473/18475] Built ScienceOfReality (4.6s)
+Build completed successfully (18475 jobs).
+exit 0
+
+Theorem listing (verification/ListTheorems.lean):
+written: 91, generated: 20, total: 111
